@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>MEWP Inspection Form</title>
+</head>
+<body>
+  <h2>MEWP Six Monthly Safety Inspection</h2>
+
+  <form id="inspectionForm">
+    <label>
+      Client / Company:
+      <input type="text" name="company" required>
+    </label><br><br>
+     <label>MEWP Type</label>
+  <select name="MEWP_Type_result">
+    <option>Scissor</option><option>Boom</option><option>Trailer Mounted</option><option>Vertical Mast</option>
+  </select>
+  </div>
+<label>
+      Site Location:
+      <input type="text" name="Site Location" required>
+    </label><br><br>
+    <label>
+      Inspected By (Technician):
+      <input type="text" name="Technician" required>
+    </label><br><br>
+    <label>
+      Inspection Date:
+      <input type="date" name="Inspection date" required>
+    </label><br><br>
+     <label>
+      Manufacture Date:
+      <input type="date" name="Manufacture date" required>
+    </label><br><br>
+     <label>
+      Commission Date:
+      <input type="date" name="Commission date" required>
+    </label><br><br>
+    <h3>A. GENERAL</h3>
+
+
+
+<div class="item">
+  <label>Machine clean and free of debris</label>
+  <select name="A_machine_clean_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="A_machine_clean_comment" placeholder="Comments">
+</div>
+
+<div class="item">
+  <label>Safety decals and ID plates legible</label>
+  <select name="A_decals_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="A_decals_comment" placeholder="Comments">
+</div>
+
+<div class="item">
+  <label>Operator manual available and legible</label>
+  <select name="A_manual_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="A_manual_comment" placeholder="Comments">
+</div>
+
+<div class="item">
+  <label>Logbook / service record up to date</label>
+  <select name="A_logbook_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="A_logbook_comment" placeholder="Comments">
+</div>
+
+<div class="item">
+  <label>Emergency lowering procedures available</label>
+  <select name="A_lowering_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="A_lowering_comment" placeholder="Comments">
+</div>
+<h3>B. STRUCTURAL INTEGRITY</h3>
+
+<div class="item">
+  <label>Platform structure, rails, gates secure</label>
+  <select name="B_platform_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="B_platform_comment">
+</div>
+
+<div class="item">
+  <label>Boom / mast arms free from cracks or deformation</label>
+  <select name="B_boom_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="B_boom_comment">
+</div>
+
+<div class="item">
+  <label>Chassis / frame free from cracks or corrosion</label>
+  <select name="B_chassis_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="B_chassis_comment">
+</div>
+
+<div class="item">
+  <label>Outriggers / stabilizers in good condition</label>
+  <select name="B_outriggers_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="B_outriggers_comment">
+</div>
+<h3>C. MECHANICAL COMPONENTS</h3>
+
+<div class="item">
+  <label>Tyres / wheels in safe condition</label>
+  <select name="C_tyres_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="C_tyres_comment">
+</div>
+
+<div class="item">
+  <label>Hydraulic hoses and cylinders – no leaks or damage</label>
+  <select name="C_hydraulics_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="C_hydraulics_comment">
+</div>
+
+<div class="item">
+  <label>Steering, brakes, drive functioning correctly</label>
+  <select name="C_drive_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="C_drive_comment">
+</div>
+
+<div class="item">
+  <label>Platform levelling system functional</label>
+  <select name="C_level_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="C_level_comment">
+</div>
+
+<div class="item">
+  <label>Boom slew and elevation operations smooth</label>
+  <select name="C_slew_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="C_slew_comment">
+</div>
+<h3>D. ELECTRICAL SYSTEM</h3>
+
+<div class="item">
+  <label>Battery / electrical connections secure</label>
+  <select name="D_battery_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="D_battery_comment">
+</div>
+
+<div class="item">
+  <label>Wiring harnesses secured and undamaged</label>
+  <select name="D_wiring_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="D_wiring_comment">
+</div>
+
+<div class="item">
+  <label>Limit switches and interlocks working</label>
+  <select name="D_switches_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="D_switches_comment">
+</div>
+
+<div class="item">
+  <label>Emergency stop operational (base / platform)</label>
+  <select name="D_estop_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="D_estop_comment">
+</div>
+<h3>E. CONTROL SYSTEMS</h3>
+
+<div class="item">
+  <label>Base controls fully functional</label>
+  <select name="E_base_controls_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="E_base_controls_comment">
+</div>
+
+<div class="item">
+  <label>Platform controls fully functional</label>
+  <select name="E_platform_controls_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="E_platform_controls_comment">
+</div>
+
+<div class="item">
+  <label>Joystick and switches in good condition</label>
+  <select name="E_joystick_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="E_joystick_comment">
+</div>
+
+<div class="item">
+  <label>Emergency lowering from ground functional</label>
+  <select name="E_emergency_lower_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="E_emergency_lower_comment">
+</div>
+<h3>F. SAFETY DEVICES</h3>
+
+<div class="item">
+  <label>Tilt / alarm sensor functioning correctly</label>
+  <select name="F_tilt_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="F_tilt_comment">
+</div>
+
+<div class="item">
+  <label>Load limit devices (if fitted) operational</label>
+  <select name="F_load_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="F_load_comment">
+</div>
+
+<div class="item">
+  <label>Guardrails and toe boards intact</label>
+  <select name="F_guardrails_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="F_guardrails_comment">
+</div>
+
+<div class="item">
+  <label>Harness anchor points secure and labelled</label>
+  <select name="F_harness_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="F_harness_comment">
+</div>
+<h3>G. FUNCTIONAL TESTS</h3>
+
+<div class="item">
+  <label>Full range of motion test (raise / lower / slew)</label>
+  <select name="G_motion_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="G_motion_comment">
+</div>
+
+<div class="item">
+  <label>Driving function tested on gradient</label>
+  <select name="G_drive_gradient_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="G_drive_gradient_comment">
+</div>
+
+<div class="item">
+  <label>Emergency descent verified (manual & power)</label>
+  <select name="G_descent_result">
+    <option>Pass</option><option>Fail</option><option>N/A</option>
+  </select>
+  <input name="G_descent_comment">
+</div>
