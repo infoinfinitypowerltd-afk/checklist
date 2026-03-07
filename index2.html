@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MEWP Inspection Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:20px;background:#f4f6f8}
+h2,h3{color:#1a3c6e}
+.page{display:none;background:white;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.page.active{display:block}
+.item{margin-bottom:15px;padding:10px;border-bottom:1px solid #eee}
+label{font-weight:bold}
+.comment{display:none;margin-top:5px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1a3c6e;padding:10px;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.nav button{margin:2px;padding:8px 10px;border:none;border-radius:4px;background:white;cursor:pointer;white-space:nowrap;font-size:12px}
+.nav button:hover{background:#ddd}
+button.send{margin-top:20px;padding:10px 16px;background:#1a3c6e;color:white;border:none;border-radius:4px;cursor:pointer}
+textarea{width:100%;height:100px}
+</style>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function toggleFields(select){
+  let container = select.closest('.item');
+  let comment = container.querySelector('.comment');
+
+  if(select.value==="No Pass"){
+      comment.style.display="block";
+  }else{
+      comment.style.display="none";
+  }
+}
+
+function sendEmail(){
+  let data = new FormData(document.getElementById("inspectionForm"));
+  let body="MEWP Inspection Report\n\n";
+
+  for(let pair of data.entries()){
+    body += pair[0] + ": " + pair[1] + "\n";
+  }
+
+  let mail="mailto:eliteaccessservices.ltd@gmail.com?subject=MEWP Inspection Report&body="+encodeURIComponent(body);
+  window.location.href=mail;
+}
+</script>
+</head>
+
+<body>
+
+<h2>MEWP Six Monthly Safety Inspection</h2>
+
+<form id="inspectionForm">
+
+<div class="page active" id="A">
+<h3>A. GENERAL</h3>
+
+<div class="item">
+<label>Machine clean and free of debris</label><br>
+<select name="Machine Clean" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Machine Clean Comment" placeholder="Describe issue">
+</div>
+
+<div class="item">
+<label>Safety decals and ID plates legible</label><br>
+<select name="Decals" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Decals Comment" placeholder="Describe issue">
+</div>
+
+</div>
+
+
+<div class="page" id="B">
+<h3>B. STRUCTURAL INTEGRITY</h3>
+
+<div class="item">
+<label>Platform structure, rails, gates secure</label><br>
+<select name="Platform Structure" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Platform Comment" placeholder="Describe issue">
+</div>
+
+<div class="item">
+<label>Boom / mast arms free from cracks or deformation</label><br>
+<select name="Boom Arms" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Boom Comment" placeholder="Describe issue">
+</div>
+
+<div class="item">
+<label>Chassis / frame free from cracks or corrosion</label><br>
+<select name="Chassis" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Chassis Comment" placeholder="Describe issue">
+</div>
+
+<div class="item">
+<label>Outriggers / stabilizers in good condition</label><br>
+<select name="Outriggers" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Outriggers Comment" placeholder="Describe issue">
+</div>
+
+</div>
+
+
+<div class="page" id="C">
+<h3>C. MECHANICAL COMPONENTS</h3>
+
+<div class="item">
+<label>Tyres / wheels in safe condition</label><br>
+<select name="Tyres" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Tyres Comment" placeholder="Describe issue">
+</div>
+
+<div class="item">
+<label>Hydraulic hoses and cylinders – no leaks or damage</label><br>
+<select name="Hydraulics" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Hydraulic Comment" placeholder="Describe issue">
+</div>
+
+</div>
+
+
+<div class="page" id="D">
+<h3>D. ELECTRICAL SYSTEM</h3>
+
+<div class="item">
+<label>Battery / electrical connections secure</label><br>
+<select name="Battery" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Battery Comment" placeholder="Describe issue">
+</div>
+
+<div class="item">
+<label>Emergency stop operational (base / platform)</label><br>
+<select name="Emergency Stop" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="EStop Comment" placeholder="Describe issue">
+</div>
+
+</div>
+
+
+<div class="page" id="E">
+<h3>E. CONTROL SYSTEMS</h3>
+
+<div class="item">
+<label>Base controls fully functional</label><br>
+<select name="Base Controls" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Base Comment" placeholder="Describe issue">
+</div>
+
+<div class="item">
+<label>Platform controls fully functional</label><br>
+<select name="Platform Controls" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Platform Controls Comment" placeholder="Describe issue">
+</div>
+
+</div>
+
+
+<div class="page" id="F">
+<h3>F. SAFETY DEVICES</h3>
+
+<div class="item">
+<label>Tilt / alarm sensor functioning correctly</label><br>
+<select name="Tilt Sensor" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Tilt Comment" placeholder="Describe issue">
+</div>
+
+</div>
+
+
+<div class="page" id="G">
+<h3>G. FUNCTIONAL TESTS</h3>
+
+<div class="item">
+<label>Full range of motion test (raise / lower / slew)</label><br>
+<select name="Motion Test" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Motion Comment" placeholder="Describe issue">
+</div>
+
+<div class="item">
+<label>Emergency descent verified (manual & power)</label><br>
+<select name="Emergency Descent" onchange="toggleFields(this)">
+<option>Pass</option>
+<option>No Pass</option>
+</select>
+<input class="comment" name="Descent Comment" placeholder="Describe issue">
+</div>
+
+<h3>Additional Comment</h3>
+<textarea name="Additional Comment"></textarea>
+
+<br>
+<button type="button" class="send" onclick="sendEmail()">Generate Email Report</button>
+
+</div>
+
+</form>
+
+<div class="nav">
+<button onclick="showPage('A')">GENERAL</button>
+<button onclick="showPage('B')">STRUCTURAL INTEGRITY</button>
+<button onclick="showPage('C')">MECHANICAL COMPONENTS</button>
+<button onclick="showPage('D')">ELECTRICAL SYSTEM</button>
+<button onclick="showPage('E')">CONTROL SYSTEMS</button>
+<button onclick="showPage('F')">SAFETY DEVICES</button>
+<button onclick="showPage('G')">FUNCTIONAL TESTS</button>
+</div>
+
+</body>
+</html>
